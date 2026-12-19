@@ -479,10 +479,10 @@ function LAS(uri::HTTP.URI; cache = true, insecure = false, kws...)
       point_offset = only(
         reinterpret(
           UInt32,
-          HTTP.get(uri; query = ("Range" => "bytes=96-99",), cfg...).body,
+          HTTP.get(uri; headers = ["Range" => "bytes=96-99"], cfg...).body,
         ),
       )
-      las_head = HTTP.get(uri; query = ("Range" => "bytes=0-$point_offset",), cfg...).body
+      las_head = HTTP.get(uri; headers = ["Range" => "bytes=0-$point_offset"], cfg...).body
       return LAS(IOBuffer(las_head); kws...)
     else
       @warn "Server does not support range requests, downloading whole file"
