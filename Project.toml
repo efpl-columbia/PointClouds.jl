@@ -1,14 +1,14 @@
 name = "PointClouds"
 uuid = "3cc211ed-1f43-4d33-a894-629186066e97"
-authors = ["Manuel F. Schmid <mfs2173@columbia.edu>"]
 version = "1.1.2"
+authors = ["Manuel F. Schmid <mfs2173@columbia.edu>"]
 
 [deps]
 BaseDirs = "18cc8868-cbac-4acf-b575-c8ff214dc66f"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 HTTP = "cd3eb016-35fb-5094-929b-558a96fad6f3"
-JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
 LASzip_jll = "8372b9c3-1e34-5cc3-bfab-1a98e101de11"
 Mmap = "a63ad114-7e13-5084-954f-fe012c677804"
 NearestNeighbors = "b8a86587-4115-5ab1-83bc-aa920d37bbce"
@@ -20,8 +20,8 @@ AllocCheck = "0.2.2"
 BaseDirs = "1.2"
 DataFrames = "1.6"
 Dates = "1.10"
-HTTP = "1.10"
-JSON3 = "1.14"
+HTTP = "2 - 2.17"
+JSON = "1.13.4"
 LASzip_jll = "3.4"
 Mmap = "1.10"
 NearestNeighbors = "0.4"

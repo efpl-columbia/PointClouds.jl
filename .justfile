@@ -49,7 +49,7 @@ getsample:
   push!(LOAD_PATH, "@", "@stdlib")
   Pkg.add(Pkg.PackageSpec(name="BaseDirs"); preserve = Pkg.PRESERVE_TIERED_INSTALLED)
   Pkg.add(Pkg.PackageSpec(name="HTTP"); preserve = Pkg.PRESERVE_TIERED_INSTALLED)
-  import BaseDirs, HTTP
+  import BaseDirs, 
   dir = BaseDirs.User.cache(BaseDirs.Project("PointClouds"), "ScienceBase")
   mkpath(dir)
   path = joinpath(dir, "6413c497d34eb496d1ce956e.laz")

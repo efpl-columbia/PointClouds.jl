@@ -5,7 +5,7 @@ export gettiles, ScienceBase
 using Dates: Dates
 using BaseDirs: BaseDirs
 using HTTP: HTTP
-using JSON3: JSON3
+using JSON: JSON
 using Proj: Proj
 using ..IO: IO
 import ..AbstractPointCloud

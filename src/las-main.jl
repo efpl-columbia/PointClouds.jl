@@ -477,8 +477,8 @@ function LAS(uri::HTTP.URI; cache = true, insecure = false, kws...)
     # check if HTTP range requests are supported
     if HTTP.header(HTTP.head(uri; cfg...), "Accept-Ranges", "none") == "bytes"
       point_offset =
-        only(reinterpret(UInt32, HTTP.get(uri, ("Range" => "bytes=96-99",); cfg...).body))
-      las_head = HTTP.get(uri, ("Range" => "bytes=0-$point_offset",); cfg...).body
+        only(reinterpret(UInt32, HTTP.get(uri; query=("Range" => "bytes=96-99",), cfg...).body))
+      las_head = HTTP.get(uri; query=("Range" => "bytes=0-$point_offset",), cfg...).body
       return LAS(IOBuffer(las_head); kws...)
     else
       @warn "Server does not support range requests, downloading whole file"

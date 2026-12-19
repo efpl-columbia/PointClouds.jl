@@ -108,7 +108,7 @@ end
 function sciencebase_lookup(id)
   query = (:format => "json", :fields => "id,title,webLinks,dates,spatial")
   resp = HTTP.get("https://www.sciencebase.gov/catalog/item/$id"; query = query)
-  sciencebase_tile(JSON3.read(resp.body))
+  sciencebase_tile(JSON.parse(resp.body))
 end
 
 # see https://www.usgs.gov/sciencebase-instructions-and-documentation/building-search-queries
@@ -131,7 +131,7 @@ function sciencebase_query(;
     extra_params...,
   )
   resp = HTTP.get("https://www.sciencebase.gov/catalog/items"; query = query)
-  sciencebase_tiles(JSON3.read(resp.body))
+  sciencebase_tiles(JSON.parse(resp.body))
 end
 
 function sciencebase_tiles(resp)
