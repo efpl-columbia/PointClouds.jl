@@ -476,9 +476,13 @@ function LAS(uri::HTTP.URI; cache = true, insecure = false, kws...)
   if get(kws, :read_points, true) == false
     # check if HTTP range requests are supported
     if HTTP.header(HTTP.head(uri; cfg...), "Accept-Ranges", "none") == "bytes"
-      point_offset =
-        only(reinterpret(UInt32, HTTP.get(uri, ("Range" => "bytes=96-99",); cfg...).body))
-      las_head = HTTP.get(uri, ("Range" => "bytes=0-$point_offset",); cfg...).body
+      point_offset = only(
+        reinterpret(
+          UInt32,
+          HTTP.get(uri; headers = ["Range" => "bytes=96-99"], cfg...).body,
+        ),
+      )
+      las_head = HTTP.get(uri; headers = ["Range" => "bytes=0-$point_offset"], cfg...).body
       return LAS(IOBuffer(las_head); kws...)
     else
       @warn "Server does not support range requests, downloading whole file"
@@ -494,7 +498,9 @@ function LAS(uri::HTTP.URI; cache = true, insecure = false, kws...)
   cache = cache == true ? tempname() : cache
   @info "Downloading LAS data to `$cache`"
   mkpath(dirname(cache))
-  HTTP.download(string(uri), cache; cfg...)
+  HTTP.open("GET", string(uri); cfg...) do stream
+    write(cache, stream)
+  end
   LAS(cache; kws...)
 end
 
