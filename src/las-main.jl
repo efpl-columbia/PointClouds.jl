@@ -498,7 +498,8 @@ function LAS(uri::HTTP.URI; cache = true, insecure = false, kws...)
   cache = cache == true ? tempname() : cache
   @info "Downloading LAS data to `$cache`"
   mkpath(dirname(cache))
-  HTTP.download(string(uri), cache; cfg...)
+  resp = HTTP.get(string(uri); cfg...)
+  write(cache, resp.body)
   LAS(cache; kws...)
 end
 
